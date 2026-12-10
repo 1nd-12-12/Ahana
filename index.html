@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#09050d">
+<title>AHANA — A Little Universe</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--pink:#ff8dbb;--rose:#f5b4ce;--gold:#e9c58b;--ink:#09050d}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--ink);color:#fff;font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;z-index:-2;background:radial-gradient(ellipse at 50% 35%,#321329 0%,#160b1b 38%,#09050d 78%)}
+body:after{content:"";position:fixed;inset:0;z-index:-1;opacity:.22;pointer-events:none;background-image:radial-gradient(#fff 0.7px,transparent .7px);background-size:34px 34px}
+.glow{position:fixed;width:320px;height:320px;border-radius:50%;filter:blur(100px);opacity:.22;pointer-events:none;background:#f04c9c;top:18%;left:-180px}
+.glow.g2{background:#8c4dff;left:auto;right:-200px;top:60%}
+nav{position:absolute;top:0;left:0;width:100%;padding:24px 7%;display:flex;justify-content:space-between;align-items:center;z-index:5}
+.brand{font-size:13px;letter-spacing:.32em;color:#f8d5e5}.nav-note{font-size:10px;letter-spacing:.2em;color:#bda8b8;text-transform:uppercase}
+section{min-height:100svh;display:flex;align-items:center;justify-content:center;padding:100px 22px 70px;position:relative;text-align:center}
+.hero{flex-direction:column;overflow:hidden}
+.eyebrow{font-size:10px;letter-spacing:.42em;text-transform:uppercase;color:var(--gold);margin-bottom:24px}
+h1{font-family:'Playfair Display',serif;font-size:clamp(64px,15vw,150px);font-weight:500;letter-spacing:-.065em;line-height:.9;margin:0;background:linear-gradient(120deg,#fff 10%,#ffb4d2 48%,#e8c68f 85%);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:0 12px 60px #f15c9b25;animation:rise 1.2s ease both}
+.subtitle{color:#d5bdcf;font-size:clamp(13px,2.5vw,16px);letter-spacing:.08em;margin:25px 0 34px}
+.orb-wrap{width:210px;height:210px;display:grid;place-items:center;margin:12px auto 32px;perspective:700px}
+.orb{width:150px;height:150px;border-radius:50%;position:relative;background:radial-gradient(circle at 30% 25%,#fff 0%,#ffd7e8 5%,#f36eaa 22%,#8e286b 53%,#210d30 78%);box-shadow:inset -18px -22px 35px #16051c, inset 10px 8px 24px #fff8,0 0 45px #f05da966,0 0 110px #a72e8266;transform:rotateX(16deg);animation:float 5s ease-in-out infinite}
+.orb:before,.orb:after{content:"";position:absolute;border:1px solid #ffd8eb88;border-radius:50%;inset:-20px;transform:rotateX(70deg) rotateZ(-25deg)}
+.orb:after{inset:-37px;transform:rotateX(70deg) rotateZ(38deg);border-color:#e9c58b66}
+.orb-heart{position:absolute;font-size:43px;filter:drop-shadow(0 0 18px #fff);animation:pulse 2s infinite}
+.btn{border:1px solid #f6b8d477;background:linear-gradient(120deg,#f7a4c8,#d96caa);color:#210d20;border-radius:99px;padding:15px 27px;font-weight:700;letter-spacing:.06em;cursor:pointer;box-shadow:0 10px 35px #e45a9a33;transition:.25s}
+.btn:hover{transform:translateY(-3px);box-shadow:0 15px 45px #e45a9a66}
+.scroll{position:absolute;bottom:25px;color:#9b8398;font-size:9px;letter-spacing:.3em;text-transform:uppercase}
+.content{max-width:760px;margin:auto}
+h2{font:500 clamp(36px,8vw,70px)/1.05 'Playfair Display',serif;letter-spacing:-.04em;margin:0 0 20px}
+p{color:#cdbbca;line-height:1.8;font-size:15px}
+.card{max-width:580px;margin:32px auto 0;padding:35px 28px;border:1px solid #f2b9d32b;border-radius:26px;background:linear-gradient(145deg,#ffffff0c,#ffffff03);backdrop-filter:blur(12px);box-shadow:0 20px 80px #0005}
+.big-quote{font:italic 25px/1.5 'Playfair Display',serif;color:#ffe0ed}
+.actions{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:28px}
+.ghost{background:#ffffff08;color:#f4d7e6;border:1px solid #ffffff2b;box-shadow:none}
+.hidden{display:none!important}
+.reveal{opacity:0;transform:translateY(25px);transition:opacity .8s,transform .8s}.reveal.show{opacity:1;transform:none}
+#gift{font-size:70px;display:block;margin:15px;filter:drop-shadow(0 0 20px #f66)}
+footer{padding:28px;text-align:center;color:#806d80;font-size:10px;letter-spacing:.2em}
+.particle{position:fixed;bottom:-30px;pointer-events:none;z-index:8;animation:up linear forwards}
+@keyframes rise{from{opacity:0;transform:translateY(30px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes float{0%,100%{transform:translateY(0) rotateX(16deg) rotateY(-8deg)}50%{transform:translateY(-13px) rotateX(20deg) rotateY(9deg)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.16)}}
+@keyframes up{to{transform:translateY(-110vh) rotate(35deg);opacity:0}}
+@media(max-width:520px){nav{padding:20px 6%}.nav-note{font-size:8px}.orb-wrap{transform:scale(.9);margin:0 auto 18px}.card{padding:28px 20px}}
+</style>
+</head>
+<body>
+<div class="glow"></div><div class="glow g2"></div>
+<nav><div class="brand">A H A N A</div><div class="nav-note">A little universe ✦</div></nav>
+<section class="hero">
+  <div class="eyebrow">Some people feel like magic</div>
+  <h1>Ahana.</h1>
+  <div class="subtitle">This little universe has your name on it.</div>
+  <div class="orb-wrap"><div class="orb"></div><div class="orb-heart">♡</div></div>
+  <button class="btn" onclick="document.querySelector('#inside').scrollIntoView({behavior:'smooth'})">ENTER YOUR UNIVERSE ↗</button>
+  <div class="scroll">SCROLL TO UNLOCK · ↓</div>
+</section>
+<section id="inside">
+  <div class="content reveal">
+    <div class="eyebrow">01 — A name, a feeling</div>
+    <h2>Not just a name.<br><i>A whole vibe.</i></h2>
+    <p>Some names deserve more than a simple hello. So here's a tiny corner of the internet, made to feel a little more special.</p>
+    <div class="card"><div class="big-quote">“If magic had a name, it would look a little like yours.”</div></div>
+  </div>
+</section>
+<section>
+  <div class="content reveal">
+    <div class="eyebrow">02 — A tiny surprise</div>
+    <h2>There’s something<br>waiting for you.</h2>
+    <p>Tap the gift. No spoilers. ♡</p>
+    <div class="card">
+      <span id="gift">🎁</span>
+      <button class="btn" id="openGift" onclick="openGift()">OPEN YOUR SURPRISE</button>
+      <div id="giftText" class="hidden">
+        <h2 style="font-size:38px;margin-top:15px">You are rare, Ahana. ✨</h2>
+        <p>Never forget how beautifully one-of-a-kind you are. Keep shining, always. 💗</p>
+      </div>
+    </div>
+  </div>
+</section>
+<section>
+  <div class="content reveal">
+    <div class="eyebrow">03 — One little question</div>
+    <h2>Did this make<br>you smile?</h2>
+    <p>Be honest. I made this tiny universe hoping it would.</p>
+    <div class="actions">
+      <button class="btn" onclick="answer('That smile is the whole point. 💗')">YES, A LITTLE ♡</button>
+      <button class="btn ghost" onclick="answer('Then I owe you an even bigger surprise. ✨')">NOT YET</button>
+    </div>
+    <p id="answer" aria-live="polite"></p>
+  </div>
+</section>
+<footer>MADE WITH A LITTLE MAGIC · FOR AHANA ✦</footer>
+<script>
+function openGift(){
+  document.getElementById('gift').textContent='💖';
+  document.getElementById('giftText').classList.remove('hidden');
+  document.getElementById('openGift').classList.add('hidden');
+  for(let i=0;i<24;i++) setTimeout(makeParticle,i*55);
+}
+function answer(message){document.getElementById('answer').textContent=message;for(let i=0;i<8;i++)setTimeout(makeParticle,i*90)}
+function makeParticle(){
+ const el=document.createElement('div');el.className='particle';el.textContent=['♡','✦','💗','✨'][Math.floor(Math.random()*4)];
+ el.style.left=Math.random()*100+'vw';el.style.fontSize=(12+Math.random()*22)+'px';el.style.animationDuration=(3+Math.random()*3)+'s';
+ document.body.appendChild(el);setTimeout(()=>el.remove(),6500);
+}
+const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('show')}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
